@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CT Viscardi Andrade - Aprenda a Nobre Arte</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* CSS RESET E BASE */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #0a0a0a; 
+            color: #fff; 
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        /* VARIÁVEIS DE CORES */
+        :root {
+            --orange-primary: #ff0000; /* Cor principal em Vermelho */
+            --zinc-900: #18181b;
+            --zinc-800: #27272a;
+            --black-80: rgba(0, 0, 0, 0.8);
+            --white-10: rgba(255, 255, 255, 0.1);
+            --card-bg: rgba(255, 255, 255, 0.05);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* HEADER / NAVBAR */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 50;
+            background-color: var(--black-80);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--white-10);
+            padding: 1rem 0;
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-fix {
+            width: 100%;
+            max-width: 350px;
+            height: auto;
+            display: block;
+        }
+
+        .btn-nav {
+            display: none;
+            background-color: var(--orange-primary);
+            color: white;
+            font-weight: bold;
+            padding: 0.5rem 1.5rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            transition: transform 0.2s;
+        }
+
+        @media (min-width: 768px) { .btn-nav { display: block; } }
+        .btn-nav:hover { transform: scale(1.05); }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 10rem;
+            /* Gradiente ajustado para 0.5 para ficar um pouco mais escuro conforme solicitado */
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://ctviscardiandrade.com.br/wp-content/uploads/2026/03/viscardi-andrade-lutador.webp');
+            background-size: cover;
+            background-position: center top; /* Mantido para mostrar do centro ao topo na Desktop */
+        }
+
+        /* Ajustes específicos para o Mobile conforme solicitado */
+        @media (max-width: 768px) {
+            .nav-inner {
+                justify-content: center; /* Centraliza o logo no mobile */
+            }
+            .hero {
+                background-position: center 60%; /* Alinhado levemente para baixo no mobile */
+                padding-top: 7.5rem; /* Aumentado de 6rem para 7.5rem para o texto descer um pouco */
+            }
+        }
+
+        .hero-inner {
+            display: flex;
+            flex-direction: column; gap: 3rem;
+        }
+
+        @media (min-width: 768px) {
+            .hero-inner { flex-direction: row; text-align: left; }
+            .hero-text { width: 60%; }
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: #2b140d;
+            color: var(--orange-primary);
+            font-weight: 900;
+            padding: 0.6rem 2rem;
+            border-radius: 9999px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: 1.1;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (min-width: 768px) { h1 { font-size: 4.5rem; } }
+        .text-orange { color: var(--orange-primary); }
+
+        .hero-desc {
+            font-size: 1.125rem;
+            color: #ffffff; /* Ajustado para branco puro para melhor contraste */
+            max-width: 42rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.8); /* Adicionado sombra para legibilidade */
+        }
+
+        /* BANNER INTERMEDIÁRIO */
+        .full-width-banner {
+            width: 100%;
+            display: block;
+            height: auto;
+        }
+
+        /* PROMO CARD - MANTIDO CINZA ESCURO COM BORDAS VERMELHAS */
+        .promo-card {
+            background-color: #1a1a1a;
+            border: 2px solid #ff0000;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            text-align: left;
+            display: inline-block;
+            width: 100%;
+            max-width: 400px;
+            transform: rotate(-1deg);
+            transition: transform 0.3s;
+        }
+
+        .promo-card:hover { transform: rotate(0deg); }
+        .promo-card h3 { font-size: 1.5rem; font-weight: 900; color: white; margin-top: 0.25rem; }
+
+        .btn-promo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: white;
+            color: var(--orange-primary);
+            font-weight: bold;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            text-decoration: none;
+            margin-top: 1rem;
+            transition: transform 0.2s;
+        }
+
+        /* AUTHORITY SECTION & CAROUSEL */
+        .section-padding { padding: 6rem 0; }
+        .grid-2 { display: grid; grid-template-columns: 1fr; gap: 4rem; align-items: center; }
+        @media (min-width: 768px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+
+        .authority-box { position: relative; border-radius: 1rem; }
+        .authority-glow { position: absolute; inset: -0.25rem; background: var(--orange-primary); border-radius: 1.1rem; filter: blur(8px); opacity: 0.25; }
+
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4/5;
+            overflow: hidden;
+            border-radius: 1rem;
+            background-color: var(--zinc-900);
+        }
+
+        .carousel-slide {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            object-fit: cover;
+            filter: grayscale(100%);
+        }
+
+        .carousel-slide.active { opacity: 1; position: relative; }
+        .carousel-container:hover .carousel-slide { filter: grayscale(0); }
+
+        .card-blur {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--white-10);
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+        }
+
+        .authority-overlay {
+            position: absolute;
+            bottom: 1.5rem;
+            left: 1.5rem;
+            right: 1.5rem;
+            z-index: 10;
+        }
+
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
+        .stat-item h3 { color: var(--orange-primary); font-size: 2rem; font-weight: 900; font-style: italic; }
+        .stat-item p { font-size: 0.75rem; color: #6b7280; text-transform: uppercase; font-weight: bold; }
+
+        .check-list { list-style: none; margin-top: 2rem; }
+        .check-list li { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; color: #d1d5db; font-weight: 500; }
+
+        /* COACHES */
+        .bg-zinc-900 { background-color: var(--zinc-900); }
+        .grid-3 { display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: flex-start; }
+        @media (min-width: 768px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+
+        .coach-card {
+            text-align: center;
+            border-bottom: 4px solid var(--orange-primary);
+            transition: background 0.3s;
+            height: 100%;
+        }
+        .coach-card:hover { background: rgba(255, 0, 0, 0.05); }
+
+        .avatar-circle {
+            width: 12rem; /* Aumentado de 8rem para 12rem */
+            height: 12rem; /* Aumentado de 8rem para 12rem */
+            border-radius: 9999px;
+            overflow: hidden;
+            margin: 0 auto 1.5rem;
+            border: 2px solid var(--orange-primary);
+            box-shadow: 0 10px 15px -3px rgba(255, 0, 0, 0.2);
+            position: relative; /* Necessário para slides absolutos */
+        }
+        .avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Estilos específicos para o carrossel dos técnicos */
+        .coach-slide {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            object-fit: cover;
+        }
+        .coach-slide.active { opacity: 1; }
+
+        /* SEÇÃO DE IMAGENS LADO A LADO - QUADRADO E ARREDONDADO (FORMATO CONFORME PEDIDO) */
+        .main-carousel-section {
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            background-color: #0a0a0a;
+            padding-bottom: 6rem;
+        }
+        .main-carousel-container {
+            display: flex; /* Alinhamento lado a lado */
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            gap: 1.5rem; /* Espaço entre elas */
+            justify-content: space-between;
+        }
+        .main-carousel-slide {
+            flex: 1;
+            min-width: 0; /* Evita quebra de layout */
+            aspect-ratio: 1 / 1; /* Formato quadrado */
+            opacity: 1 !important;
+            position: relative !important;
+            object-fit: cover;
+            border-radius: 2.5rem; /* Bordas bem arredondadas como na imagem */
+            display: block;
+        }
+
+        /* TABELA DE HORÁRIOS */
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            margin-top: 2rem;
+            background-color: #111;
+        }
+        .schedule-table th, .schedule-table td {
+            padding: 1.25rem;
+            border: 1px solid #222;
+            text-align: center;
+        }
+        .schedule-table thead tr.piso-header {
+            background-color: var(--orange-primary);
+            color: white;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+        .schedule-table thead tr.days-header {
+            background-color: #000;
+            color: white;
+            text-transform: uppercase;
+            font-weight: 900;
+            font-size: 0.875rem;
+        }
+        .schedule-table tbody td {
+            color: #d1d5db;
+            font-weight: 500;
+            font-size: 0.938rem;
+        }
+        .schedule-table .time-col {
+            font-weight: 900;
+            color: white;
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+        .schedule-table .highlight-boxe {
+            color: white;
+            font-weight: 700;
+        }
+
+        /* ESTILOS PARA SEÇÃO APRENDER (RESPONSIVIDADE) */
+        .learning-grid {
+            display: grid;
+            grid-template-columns: 1fr; /* Stacked por padrão (Mobile) */
+            gap: 1.25rem;
+        }
+        @media (min-width: 1024px) {
+            .learning-grid {
+                grid-template-columns: repeat(5, 1fr); /* 5 colunas no Desktop */
+            }
+        }
+
+        /* MODALIDADES */
+        .service-card { background-color: var(--zinc-800); border-radius: 1rem; overflow: hidden; transition: transform 0.3s; display: flex; flex-direction: column; }
+        .service-card:hover { transform: translateY(-5px); }
+        .service-featured { border: 2px solid var(--orange-primary); }
+
+        .service-banner {
+            height: 12rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: 900;
+            font-style: italic;
+            text-transform: uppercase;
+        }
+
+        /* Estilos do Novo Carrossel Mini dentro do Card Ajustados */
+        .mini-card-carousel {
+            position: relative;
+            width: 90%; /* Menor para criar margens laterais */
+            margin: 1.5rem auto 1rem; /* Centralizado horizontalmente */
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+            background-color: #000;
+            border-radius: 1.25rem; /* Cantos arredondados */
+        }
+        .mini-card-slide {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+            object-fit: cover;
+        }
+        .mini-card-slide.active { opacity: 1; }
+        .mini-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            border: none;
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        .mini-nav-btn:hover { background: var(--orange-primary); }
+        .mini-nav-prev { left: 0.5rem; }
+        .mini-nav-next { right: 0.5rem; }
+
+        .btn-modal-trigger {
+            display: inline-block;
+            background-color: var(--orange-primary);
+            color: white;
+            font-weight: 900;
+            padding: 0.875rem 1.5rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            text-align: center;
+            text-transform: uppercase;
+            font-size: 0.875rem;
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+            transition: opacity 0.2s, transform 0.2s;
+            width: 100%;
+            margin-top: auto;
+        }
+        .btn-modal-trigger:hover { opacity: 0.9; transform: scale(1.02); }
+
+        /* ESTRUTURA PROFISSIONAL ITEMS */
+        .structure-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .structure-item {
+            background-color: #111;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            border: 1px solid #222;
+        }
+
+        .structure-item h4 {
+            color: var(--orange-primary);
+            font-weight: bold;
+            font-size: 1.25rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .structure-item p {
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+
+        /* GALLERY - ADJUSTED FOR HORIZONTAL RECTANGLES */
+        .gallery { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+        .gallery img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 1rem; display: block; }
+
+        /* AVALIAÇÕES GOOGLE */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: 1fr; gap: 1.5rem; margin-top: 3rem; }
+        @media (min-width: 768px) { .reviews-grid { grid-template-columns: repeat(3, 1fr); } }
+
+        .review-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 2rem;
+            border-radius: 1.25rem;
+            position: relative;
+            transition: border-color 0.3s;
+        }
+        .review-card:hover { border-color: var(--orange-primary); }
+
+        .review-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+        .review-avatar { width: 3rem; height: 3rem; border-radius: 50%; background: #333; display: flex; align-items: center; justify-content: center; font-weight: bold; color: var(--orange-primary); }
+        .review-stars { color: #fbbf24; font-size: 0.875rem; margin-bottom: 0.5rem; }
+        .review-text { color: #d1d5db; font-size: 0.938rem; font-style: italic; line-height: 1.6; }
+
+        /* FINAL CTA */
+        .cta-final { background-color: var(--orange-primary); text-align: center; }
+        .btn-large {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            background-color: white;
+            color: var(--orange-primary);
+            font-weight: 900;
+            padding: 1.5rem 3rem;
+            border-radius: 1rem;
+            text-decoration: none;
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.2);
+        }
+        .btn-large:hover { transform: scale(1.1); }
+
+        footer { padding: 3rem 0; border-top: 1px solid var(--white-10); text-align: center; color: #6b7280; }
+
+        /* MODAL / POPUP STYLES */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(8px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 1.5rem;
+        }
+
+        .modal-content {
+            background: #111;
+            border: 2px solid var(--orange-primary);
+            border-radius: 1.5rem; space-between;
+            max-width: 700px;
+            width: 100%;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 2.5rem;
+            box-shadow: 0 0 50px rgba(255, 0, 0, 0.2);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 2rem;
+            color: #666;
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        .modal-close:hover { color: white; }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            font-style: italic;
+            line-height: 1.2;
+        }
+
+        .modal-text {
+            color: #9ca3af;
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+        }
+
+        .modal-section-title {
+            font-weight: 900;
+            color: var(--orange-primary);
+            text-transform: uppercase;
+            margin: 1.5rem 0 1rem;
+            display: block;
+        }
+
+        .modal-list {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-list li {
+            display: flex;
+            align-items: flex-start; gap: 0.75rem; margin-bottom: 0.75rem; color: #d1d5db; font-size: 0.938rem; }
+
+        .modal-list li span {
+            color: var(--orange-primary);
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <nav>
+         <div class="container nav-inner">
+              <div style="display:flex; align-items:center;"> <img src="https://ctviscardiandrade.com.br/wp-content/uploads/2026/03/Logo_Academia-Vetor.png" alt="CT Viscardi Logo" style=" height:80px; width:auto; max-width:none; display:block; object-fit:contain; "> </div>
+            <a href="https://api.whatsapp.com/send/?phone=5511988140106&text&type=phone_number&app_absent=0" class="btn-nav">AGENDAR AULA GRÁTIS</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-inner">
+                <div class="hero-text">
+                    <span class="badge">Metodologia Profissional</span>
+                    <h1>Aprenda a Nobre Arte com quem <span class="text-orange">vive o Boxe</span></h1>
+                    <p class="hero-desc">No CT Viscardi Andrade, o ringue não é cenário: é o começo da sua transformação física e mental. Do iniciante ao avançado.</p>
+                    
+                    <!-- Blocos de Benefícios Hero (Estilo Benefícios Reais) -->
+                    <div style="display: grid; grid-template-columns: 1fr; gap: 0.75rem; margin-bottom: 2rem; max-width: 500px;">
+                        <div class="card-blur" style="padding: 1rem 1.5rem; display: flex; align-items: center; gap: 1rem; border-radius: 1rem;">
+                            <span style="background: var(--orange-primary); padding: 4px 6px; border-radius: 6px; color: white; font-weight: bold; font-size: 0.8rem; flex-shrink: 0;">✔</span>
+                            <span style="color: #ffffff; font-weight: 700; font-size: 1rem; text-shadow: 1px 1px 2px rgba(0,0,0,0.8);">Metodologia estruturada</span>
+                        </div>
+                        <div class="card-blur" style="padding: 1rem 1.5rem; display: flex; align-items: center; gap: 1rem; border-radius: 1rem;">
+                            <span style="background: var(--orange-primary); padding: 4px 6px; border-radius: 6px; color: white; font-weight: bold; font-size: 0.8rem; flex-shrink: 0;">✔</span>
+                            <span style="color: #ffffff; font-weight: 700; font-size: 1rem; text-shadow: 1px 1px 2px rgba(0,0,0,0.8);">Evolução clara (você sabe o que treinar e por quê)</span>
+                        </div>
+                        <div class="card-blur" style="padding: 1rem 1.5rem; display: flex; align-items: center; gap: 1rem; border-radius: 1rem;">
+                            <span style="background: var(--orange-primary); padding: 4px 6px; border-radius: 6px; color: white; font-weight: bold; font-size: 0.8rem; flex-shrink: 0;">✔</span>
+                            <span style="color: #ffffff; font-weight: 700; font-size: 1rem; text-shadow: 1px 1px 2px rgba(0,0,0,0.8);">Treino intenso, seguro e progressivo</span>
+                        </div>
+                    </div>
+
+                    <div class="promo-card">
+                        <p style="text-transform: uppercase; font-weight: bold; font-size: 0.875rem; color: white;">Oferta Exclusiva</p>
+                        <h3>AULA EXPERIMENTAL GRÁTIS</h3>
+                        <p style="color: rgba(255,255,255,0.9); margin-top: 0.5rem;">+ Planos Especiais para o mês de Abril</p>
+                        <a href="https://api.whatsapp.com/send/?phone=5511988140106&text&type=phone_number&app_absent=0" class="btn-promo">
+                            QUERO AGENDAR MINHA AULA
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Imagem Banner reposicionada (agora após a Hero) -->
+    <img src="https://ctviscardiandrade.com.br/wp-content/uploads/2026/03/banner-atletas.webp" class="full-width-banner" alt="Banner Atletas">
+
+    <!-- Estrutura Profissional Completa -->
+    <section class="section-padding">
+        <div class="container grid-2">
+            <div>
+                <h2 style="font-size: 2.5rem; font-weight: 900; text-transform: uppercase; font-style: italic;">Estrutura Profissional Completa</h2>
+                <p style="color: #9ca3af; margin: 1.5rem 0 2rem;">Tudo num só lugar — São 700mt com uma estrutura profissional completa para iniciantes e atletas.</p>
+                
+                <div class="structure-grid">
+                    <div class="structure-item">
+                        <h4>Ringue Oficial</h4>
+                        <p>Medida 5×5m</p>
+                    </div>
+                    <div class="structure-item">
+                        <h4>Striking</h4>
+                        <p>Área Exclusiva</p>
+                    </div>
+                    <div class="structure-item">
+                        <h4>Musculação</h4>
+                        <p>Funcional Integrado</p>
+                    </div>
+                    <div class="structure-item">
+                        <h4>Sacos Profis.</h4>
+                        <p>Linha de Elite</p>
+                    </div>
+                </div>
+                
+                <p style="margin-top: 2rem; display: flex; align-items: center; gap: 0.5rem; font-weight: bold;">📍 Rua Luís Góis, 877 — Mirandópolis — SP</p>
+            </div>
+            <div class="gallery">
+                <!-- Imagens com a 2ª e 3ª invertidas conforme solicitado -->
+                <img src="https://ctviscardiandrade.com.br/wp-content/uploads/2026/03/ambiente-ringue-ctviscardi.webp" alt="Ringue">
+                <img src="https://ctviscardiandrade.com.br/wp-content/uploads/2026/03/ambiente-boxe-ctviscardi.webp" alt="Treino">
+                <img src="https://ctviscardiandrade.com.br/wp-content/uploads/2026/03/ambiente-academia-ctviscardi.webp" alt="Sacos" style="object-position: left;">
+            </div>
+        </div>
+    </section>
+
+    <!-- Authority Section -->
+    <section class="section-padding">
+        <div class="container grid-2">
+            <div class="authority-box">
+                <div class="authority-glow"></div>
+                <div class="carousel-container">
+                    <!-- Alterado para imagem única fixa conforme solicitado -->
+                    <img src="https://ctviscardiandrade.com.br/wp-content/uploads/2026/02/viscardi-andrade-rcc.jpeg" class="carousel-slide active" alt="Viscardi Andrade RCC">
+                </div>
+                <div class="authority-overlay card-blur">
+                    <h4 style="font-weight: bold; text-transform: uppercase; font-style: italic; font-size: 1.25rem;">Viscardi Andrade</h4>
+                    <p class="text-orange" style="font-weight: bold; font-size: 0.875rem;">Ex-Lutador do UFC</p>
+                </div>
+            </div>
+            <div>
+                <h2 style="font-size: 2.5rem; font-weight: 900; text-transform: uppercase; font-style: italic;">Um CT criado por quem viveu a luta</h2>
+                <p style="color: #9ca3af; margin-top: 2rem; font-size: 1.125rem;">O CT foi criado para levar a melhor experiêcia de treino profissional para quem é amador — com grande infraestrutura e direção de alto nível.</p>
+                
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <h3>100%</h3>
+                        <p>Técnico e Seguro</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>ALTO</h3>
+                        <p>Gasto Calórico</p>
+                    </div>
+                </div>
+
+                <ul class="check-list">
+                    <li><span class="text-orange">✔</span> Condicionamento físico de verdade</li>
+                    <li><span class="text-orange">✔</span> Redução de estresse e ansiedade</li>
+                    <li><span class="text-orange">✔</span> Emagrecer com consistência</li>
+                    <li><span class="text-orange">✔</span> Foco, disciplina e autoconfiança</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Time Section -->
+    <section class="section-padding bg-zinc-900">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 4rem;">
+                <h2 style="font-size: 2.5rem; font-weight: 900; text-transform: uppercase; font-style: italic;">Um time que entrega resultado</h2>
+                <p style="color: #9ca3af;">Você treina com quem tem história real no esporte.</p>
+                <p style="color: #d1d5db; margin-top: 1rem; max-width: 800px; margin-left: auto; margin-right: auto; font-weight: 500;">
+                    Treino com base olímpica, técnica refinada (não "aula genérica"), progressão clara do aluno e um ambiente sério e disciplinado.
+                </p>
+            </div>
+            <div class="grid-3">
+                <!-- Card Viscardi Andrade com Carrossel de Imagens Atualizado -->
+                <div class="coach-card card-blur">
+                    <div class="avatar-circle">
+                        <!-- Carrossel Interno do Coach Viscardi -->
+                        <img src="https://ctviscardiandrade.com.br/wp-content/uploads/2026/03/viscardi-andrade.jpeg" class="coach-slide active" alt="Viscardi Andrade">
+                        <img src="https://ctviscardiandrade.com.br/wp-content/uploads/2026/03/viscardi-andrade-04.jpeg" class="coach-slide" alt="Viscardi Andrade 04">
+                        <img src="https://ctviscardiandrade.com.br/wp-content/uploads/2026/03/viscardi-andrade05.jpg" class="coach-slide" alt="Viscardi Andrade 05">
+                    </div>
+                    <h4 style="font-weight: bold; text-transform: uppercase; font-style: italic;">Viscardi Andrade</h4>
+                    <p style="color: #9ca3af; font-size: 0.875rem; margin-top: 0.5rem; font-weight: bold;">Fundador e Ex-UFC</p>
+                    
+                    <div style="color: #d1d5db; font-size: 0.85rem; text-align: left; margin-top: 1rem; padding: 0 0.75rem 1.5rem;">
+                        <p style="margin-bottom: 0.25rem;">• Ex lutador do UFC</p>
+                        <p style="margin-bottom: 0.25rem;">• 22 vitórias no MMA</p>
+                        <p style="margin-bottom: 0.25rem;">• 10 nocautes</p>
+                        <p style="margin-bottom: 0.25rem;">• 7 vitórias invicto em eventos de Strike</p>
+                        <p style="margin-bottom: 0.5rem;">• 5 nocautes</p>
+                        <img src="https://ctviscardiandrade.com.br/wp-content/uploads/2026/03/viscardi-andrade02.jpeg" alt="Viscardi Andrade Ação" style="width: 100%; margin-top: 1rem; border-radius: 0.5rem; border: 1px solid var(--orange-primary);">
+                    </div>
+                </div>
+
+                <!-- Card Alex Rocar com Carrossel de Imagens -->
+                <div class="coach-card card-blur">
+                    <div class="avatar-circle">
+                        <!-- Carrossel Interno do Coach Alex Rocar -->
+                        <img src="https://ctviscardiandrade.com.br/wp-content/uploads/2026/03/Alex-Rocar.jpeg" class="coach-slide active" alt="Alex Rocar">
+                        <img src="https://ctviscardiandrade.com.br/wp-content/uploads/2026/03/rocar02.webp" class="coach-slide" alt="Alex Rocar 02">
+                        <img src="https://ctviscardiandrade.com.br/wp-content/uploads/2026/03/rocar01.webp" class="coach-slide" alt="Alex Rocar 03">
+                    </div>
+                    <h4 style="font-weight: bold; text-transform: uppercase; font-style: italic;">Alex Rocar</h4>
+                    <p style="color: #9ca3af; font-size: 0.875rem; margin-top: 0.5rem; font-weight: bold;">Ex-Seleção Brasileira de Boxe</p>
+                    
+                    <!-- Padding LR reduzido e font-size aumentado -->
+                    <div style="color: #d1d5db; font-size: 0.85rem; text-align: left; margin-top: 1rem; padding: 0 0.75rem 1.5rem;">
+                        <p style="margin-bottom: 0.25rem;">✔ 97 vitórias no boxe amador</p>
+                        <p style="margin-bottom: 0.25rem;">✔ Campeão do confronto Brasil x Cuba</p>
+                        <p style="margin-bottom: 0.25rem;">✔ Tetracampeão Paulista</p>
+                        <p style="margin-bottom: 0.25rem;">✔ 6x Campeão dos Jogos Abertos do Interior</p>
+                        <p style="margin-bottom: 0.5rem;">✔ 7º lugar nos Jogos Pan-Americanos</p>
+
+                        <p style="color: var(--orange-primary); font-weight: bold; margin-top: 1rem; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em;">ATLETAS TREINADOS PELO ALEX ROCAR</p>
+                        <p style="margin-top: 0.25rem;">• ex Campeão do UFC José Aldo</p>
+                        <p style="margin-top: 0.25rem;">• ex campeão do UFC Renan Barão</p>
+                        <p style="margin-top: 0.25rem;">• ex lutador do UFC Viscardi Andrade</p>
+                        <p style="margin-top: 0.25rem;">• ex lutador do UFC Léo Santos ( Campeão do TUF Brasil 2)</p>
+                        <p style="margin-top: 0.25rem;">• Lutador do UFC Guilherme Kong</p>
+                    </div>
+                </div>
+                
+                <!-- Card Francisco Veras com Carrossel de Imagens -->
+                <div class="coach-card card-blur">
+                    <div class="avatar-circle">
+                        <!-- Carrossel Interno do Coach Francisco Veras -->
+                        <img src="https://ctviscardiandrade.com.br/wp-content/uploads/2026/03/francisco-veras-boxe.webp" class="coach-slide active" alt="Francisco Veras">
+                        <img src="https://ctviscardiandrade.com.br/wp-content/uploads/2026/03/fveras01.webp" class="coach-slide" alt="Francisco Veras 02">
+                        <img src="https://ctviscardiandrade.com.br/wp-content/uploads/2026/03/veras-viscardi.webp" class="coach-slide" alt="Francisco Veras 03">
+                    </div>
+                    <h4 style="font-weight: bold; text-transform: uppercase; font-style: italic;">Francisco Veras</h4>
+                    <p style="color: #9ca3af; font-size: 0.875rem; margin-top: 0.5rem; font-weight: bold;">Treinador Principal de Boxe</p>
+                    
+                    <!-- Padding LR reduzido e font-size aumentado -->
+                    <div style="color: #d1d5db; font-size: 0.85rem; text-align: left; margin-top: 1rem; padding: 0 0.75rem 1.5rem;">
+                        <p style="margin-bottom: 0.25rem;">✔ 25 vitórias no Boxe amador</p>
+                        <p style="margin-bottom: 0.25rem;">✔ Campeão da forja dos campeões</p>
+                        <p style="margin-bottom: 0.25rem;">✔ 2x campeão do torneio dos campeões</p>
+                        <p style="margin-bottom: 0.5rem;">✔ 1x Campeão paulista</p>
+
+                        <p style="color: var(--orange-primary); font-weight: bold; margin-top: 1rem; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em;">Atletas que ja treinou</p>
+                        <p style="margin-top: 0.25rem;">• Ex campeão do UFC Anderson Silva</p>
+                        <p style="margin-top: 0.25rem;">• Ex lutador do Pride Daniel Gracie</p>
+                        <p style="margin-top: 0.25rem;">• Ex lutador do UFC Viscardi Andrade</p>
+                        <p style="margin-top: 0.25rem;">• Ex lutador do UFC Marcos Pezão</p>
+                        <p style="margin-top: 0.25rem;">• Lutador Profissional de Boxe Mario Aguilar</p>
+                        <p style="margin-top: 0.25rem;">• Lutador profissional de boxe Raul Furlani</p>
+                    </div>
+                </div>
+
+                <!-- Card Antônio Henrique Hulk -->
+                <div class="coach-card card-blur">
+                    <div class="avatar-circle">
+                        <img src="https://ctviscardiandrade.com.br/wp-content/uploads/2026/03/hulk-01.jpg" class="coach-slide active" alt="Hulk 01">
+                        <img src="https://ctviscardiandrade.com.br/wp-content/uploads/2026/03/hulk-02.jpg" class="coach-slide" alt="Hulk 02">
+                        <img src="https://ctviscardiandrade.com.br/wp-content/uploads/2026/03/hulk-03.jpg" class="coach-slide" alt="Hulk 03">
+                    </div>
+                    <h4 style="font-weight: bold; text-transform: uppercase; font-style: italic;">Antônio Henrique “Hulk”</h4>
+                    <p style="color: #9ca3af; font-size: 0.875rem; margin-top: 0.5rem; font-weight: bold;">Treinador de Boxe</p>
+                    
+                    <div style="color: #d1d5db; font-size: 0.85rem; text-align: left; margin-top: 1rem; padding: 0 0.75rem 1.5rem;">
+                        <p style="margin-bottom: 0.25rem;">• 37 lutas amadoras (ainda em atividade)</p>
+                        <p style="margin-bottom: 0.25rem;">• Bicampeão Sul-Mato-Grossense — 2023 / 2024</p>
+                        <p style="margin-bottom: 0.25rem;">• Campeão Carlinhos Furacão — 2023</p>
+                        <p style="margin-bottom: 0.25rem;">• Campeão Desafio das Estrelas — 2023</p>
+                        <p style="margin-bottom: 0.25rem;">• Vice-campeão Paulista — 2024</p>
+                        <p style="margin-bottom: 0.5rem;">• Vice-campeão dos Jogos Abertos do Interior — 2019</p>
+
+                        <p style="color: var(--orange-primary); font-weight: bold; margin-top: 1rem; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em;">Resultados como Treinador</p>
+                        <p style="margin-top: 0.25rem;">• Bruno Barioni — Campeão do CBA</p>
+                        <p style="margin-top: 0.25rem;">• Pedro Bispo — Tricampeão Pro Boxing</p>
+                        <p style="margin-top: 0.25rem;">• Bianca — Medalhista do Campeonato Brasileiro</p>
+                        <p style="margin-top: 0.25rem;">• Jhonata — Campeão Pro Boxing</p>
+                    </div>
+                </div>
+
+                <!-- Card Marcos Thierry -->
+                <div class="coach-card card-blur">
+                    <div class="avatar-circle">
+                        <img src="https://ctviscardiandrade.com.br/wp-content/uploads/2026/03/marcos-03.jpeg" class="coach-slide active" alt="Marcos 03">
+                        <img src="https://ctviscardiandrade.com.br/wp-content/uploads/2026/03/marcos-02.jpeg" class="coach-slide" alt="Marcos 02">
+                        <img src="https://ctviscardiandrade.com.br/wp-content/uploads/2026/03/marcos-01.jpeg" class="coach-slide" alt="Marcos 01">
+                    </div>
+                    <h4 style="font-weight: bold; text-transform: uppercase; font-style: italic;">Marcos Thierry</h4>
+                    <p style="color: #9ca3af; font-size: 0.875rem; margin-top: 0.5rem; font-weight: bold;">Treinador de Boxe</p>
+                    
+                    <div style="color: #d1d5db; font-size: 0.85rem; text-align: left; margin-top: 1rem; padding: 0 0.75rem 1.5rem;">
+                        <p style="margin-bottom: 0.25rem;">✔️ atleta de boxe olímpico</p>
+                        <p style="margin-bottom: 0.25rem;">✔️ 116 lutas</p>
+                        <p style="margin-bottom: 0.25rem;">✔️ 6 vezes campeão carioca</p>
+                        <p style="margin-bottom: 0.25rem;">✔️ campeão Paulista</p>
+                        <p style="margin-bottom: 0.25rem;">✔️ Vice-campeão brasileiro</p>
+                        <p style="margin-bottom: 0.25rem;">✔️ tricampeão dos jogos abertos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- O QUE VOCÊ VAI APRENDER -->
+    <section class="section-padding">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 4rem;">
+                <h2 style="font-size: 2.5rem; font-weight: 900; text-transform: uppercase; font-style: italic;">O QUE VOCÊ VAI APRENDER (NA PRÁTICA)</h2>
+                <h3 style="font-size: 1.5rem; color: var(--orange-primary); font-weight: 700; text-transform: uppercase; margin-top: 1rem;">AULAS DE BOXE EM GRUPO OU INDIVIDUAL</h3>
+                <p style="color: #d1d5db; font-size: 1.125rem; font-weight: 600; margin-top: 2rem;">Você evolui em pilares que fazem diferença:</p>
+            </div>
+            
+            <!-- Blocos de Aprendizado Ajustados para responsividade -->
+            <div class="learning-grid">
+                <div class="card-blur" style="padding: 1.5rem; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1rem; border-radius: 1.25rem;">
+                    <span style="background: var(--orange-primary); padding: 6px 8px; border-radius: 8px; color: white; font-weight: bold; font-size: 0.8rem; flex-shrink: 0;">✔</span>
+                    <span style="color: #d1d5db; font-weight: 600; font-size: 0.95rem;">Base técnica (guarda, postura, deslocamento, combinações)</span>
+                </div>
+                <div class="card-blur" style="padding: 1.5rem; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1rem; border-radius: 1.25rem;">
+                    <span style="background: var(--orange-primary); padding: 6px 8px; border-radius: 8px; color: white; font-weight: bold; font-size: 0.95rem;">✔</span>
+                    <span style="color: #d1d5db; font-weight: 600; font-size: 0.95rem;">Defesa eficiente (tempo, esquiva, bloqueio e contra-ataque)</span>
+                </div>
+                <div class="card-blur" style="padding: 1.5rem; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1rem; border-radius: 1.25rem;">
+                    <span style="background: var(--orange-primary); padding: 6px 8px; border-radius: 8px; color: white; font-weight: bold; font-size: 0.95rem;">✔</span>
+                    <span style="color: #d1d5db; font-weight: 600; font-size: 0.95rem;">Condicionamento específico de luta</span>
+                </div>
+                <div class="card-blur" style="padding: 1.5rem; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1rem; border-radius: 1.25rem;">
+                    <span style="background: var(--orange-primary); padding: 6px 8px; border-radius: 8px; color: white; font-weight: bold; font-size: 0.95rem;">✔</span>
+                    <span style="color: #d1d5db; font-weight: 600; font-size: 0.95rem;">Estratégia e leitura de combate</span>
+                </div>
+                <div class="card-blur" style="padding: 1.5rem; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1rem; border-radius: 1.25rem;">
+                    <span style="background: var(--orange-primary); padding: 6px 8px; border-radius: 8px; color: white; font-weight: bold; font-size: 0.8rem; flex-shrink: 0;">✔</span>
+                    <span style="color: #d1d5db; font-weight: 600; font-size: 0.95rem;">Mentalidade e controle sob pressão</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modalidades -->
+    <section class="section-padding bg-zinc-900">
+        <div class="container">
+            <h2 style="text-align: center; font-size: 2.5rem; font-weight: 900; text-transform: uppercase; font-style: italic; margin-bottom: 4rem;">Nossas Modalidades</h2>
+            <div class="grid-3">
+                <div class="service-card">
+                    <div class="service-banner" style="background: rgba(255,0,0,0.1); color: var(--orange-primary);">Personal</div>
+                    
+                    <!-- Novo Carrossel Mini adicionado na região indicada -->
+                    <div class="mini-card-carousel">
+                        <button class="mini-nav-btn mini-nav-prev" onclick="moveLocalMiniSlide(this, -1)">❮</button>
+                        <img src="https://ctviscardiandrade.com.br/wp-content/uploads/2026/03/personal-training02.webp" class="mini-card-slide active" alt="Personal Fight 2">
+                        <img src="https://ctviscardiandrade.com.br/wp-content/uploads/2026/03/personal-training01.webp" class="mini-card-slide" alt="Personal Fight 1">
+                        <img src="https://ctviscardiandrade.com.br/wp-content/uploads/2026/03/personal-training03.webp" class="mini-card-slide" alt="Personal Fight 3">
+                        <button class="mini-nav-btn mini-nav-next" onclick="moveLocalMiniSlide(this, 1)">❯</button>
+                    </div>
+
+                    <div style="padding: 2rem; display: flex; flex-direction: column; flex: 1;">
+                        <h4 style="font-weight: 900; text-transform: uppercase; font-size: 1.5rem;">Personal Fight</h4>
+                        <p style="color: #9ca3af; font-size: 0.875rem; margin: 1rem 0;">Treino 1 a 1 com atenção total. Evolua em técnica, defesa e ritmo no seu horário.</p>
+                        <button id="openPersonalPopup" class="btn-modal-trigger">Saber mais</button>
+                    </div>
+                </div>
+                <div class="service-card service-featured">
+                    <div class="service-banner" style="background: var(--orange-primary); color: white;">Group</div>
+                    <div style="padding: 2rem; display: flex; flex-direction: column; flex: 1;">
+                        <h4 style="font-weight: 900; text-transform: uppercase; font-size: 1.5rem;">Small Group</h4>
+                        <p style="color: #9ca3af; font-size: 0.875rem; margin: 1rem 0;">Até 4 pessoas. Mistura perfeita: energia de equipe with qualidade de personal.</p>
+                        <button id="openGroupPopup" class="btn-modal-trigger">Saber mais</button>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-banner" style="background: rgba(255,0,0,0.1); color: var(--orange-primary);">Start</div>
+                    <div style="padding: 2rem; display: flex; flex-direction: column; flex: 1;">
+                        <h4 style="font-weight: 900; text-transform: uppercase; font-size: 1.5rem;">Turma Iniciantes</h4>
+                        <p style="color: #9ca3af; font-size: 0.875rem; margin: 1rem 0;">Comece do zero sem medo. Foco total em fundamento, coordenação e confiança.</p>
+                        <button id="openStartPopup" class="btn-modal-trigger">Saber mais</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefícios -->
+    <section class="section-padding bg-zinc-900">
+        <div class="container">
+             <h2 style="text-align: center; font-size: 2.5rem; font-weight: 900; text-transform: uppercase; font-style: italic; margin-bottom: 4rem;">Benefícios Reais</h2>
+             <div class="grid-2">
+                 <div class="card-blur" style="padding: 2.5rem;">
+                     <h3 class="text-orange" style="font-size: 2rem; font-weight: 900; text-transform: uppercase; margin-bottom: 2rem;">Mente 🧠</h3>
+                     <ul class="check-list">
+                         <li><span style="background: var(--orange-primary); padding: 2px; border-radius: 4px;">✔</span> Controle emocional sob pressão</li>
+                         <li><span style="background: var(--orange-primary); padding: 2px; border-radius: 4px;">✔</span> Tomada de decisão rápida</li>
+                         <li><span style="background: var(--orange-primary); padding: 2px; border-radius: 4px;">✔</span> Foco absoluto</li>
+                         <li><span style="background: var(--orange-primary); padding: 2px; border-radius: 4px;">✔</span> Autoconfiança real</li>
+                         <li><span style="background: var(--orange-primary); padding: 2px; border-radius: 4px;">✔</span> Resiliência mental</li>
+                     </ul>
+                 </div>
+                 <div class="card-blur" style="padding: 2.5rem;">
+                     <h3 class="text-orange" style="font-size: 2rem; font-weight: 900; text-transform: uppercase; margin-bottom: 2rem;">Corpo 💪</h3>
+                     <ul class="check-list">
+                         <li><span style="background: var(--orange-primary); padding: 2px; border-radius: 4px;">✔</span> Alto gasto calórico</li>
+                         <li><span style="background: var(--orange-primary); padding: 2px; border-radius: 4px;">✔</span> Condicionamento cardiovascular</li>
+                         <li><span style="background: var(--orange-primary); padding: 2px; border-radius: 4px;">✔</span> Velocidade e explosão</li>
+                         <li><span style="background: var(--orange-primary); padding: 2px; border-radius: 4px;">✔</span> Coordenação e reflexos</li>
+                         <li><span style="background: var(--orange-primary); padding: 2px; border-radius: 4px;">✔</span> Força funcional</li>
+                     </ul>
+                 </div>
+             </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO DE IMAGENS LADO A LADO - QUADRADO E ARREDONDADO (FORMATO CONFORME PEDIDO) -->
+    <section class="main-carousel-section">
+        <div class="main-carousel-container">
+            <img src="https://ctviscardiandrade.com.br/wp-content/uploads/2026/03/Carrossel-02.webp" class="main-carousel-slide" alt="Carrossel 02">
+            <img src="https://ctviscardiandrade.com.br/wp-content/uploads/2026/03/Carrossel-03.webp" class="main-carousel-slide" alt="Carrossel 03">
+            <img src="https://ctviscardiandrade.com.br/wp-content/uploads/2026/03/Carrossel-01.webp" class="main-carousel-slide" alt="Carrossel 01">
+        </div>
+    </section>
+
+    <!-- Avaliações Google -->
+    <section class="section-padding">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 4rem;">
+                <h2 style="font-size: 2.5rem; font-weight: 900; text-transform: uppercase; font-style: italic;">O que dizem nossos alunos</h2>
+                <p style="color: #9ca3af;">Avaliações reais do Google Meu Negócio</p>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">ER</div>
+                        <div>
+                            <p style="font-weight: bold; font-size: 1rem;">Éder Romanholo</p>
+                            <div class="review-stars">★★★★★</div>
+                        </div>
+                    </div>
+                    <p class="review-text">"Treinar no CT Viscardi tem sido uma experiêcia sensacional! As aulas de boxe são dinâmicas, desafiadoras e ministradas por profissionais altamente qualificados. Recomendo a todos!"</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">CR</div>
+                        <div>
+                            <p style="font-weight: bold; font-size: 1rem;">Camila Rizzi</p>
+                            <div class="review-stars">★★★★★</div>
+                        </div>
+                    </div>
+                    <p class="review-text">"O CT tem um espaço muito bom, profissionais ótimos. Faço Muay Thai e musculação faz mais ou menos 2 anos. Gosto muito, já até renovei anual. Recomendo muito."</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">EC</div>
+                        <div>
+                            <p style="font-weight: bold; font-size: 1rem;">Edinei Coutinho</p>
+                            <div class="review-stars">★★★★★</div>
+                        </div>
+                    </div>
+                    <p class="review-text">"Um lugar onde você encontra todas as artes marciais importantes para o desenvolvimento do corpo e da mente. Ambiente nota 10!"</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">AC</div>
+<div>
+                            <p style="font-weight: bold; font-size: 1rem;">Aparecido Carlos</p>
+                            <div class="review-stars">★★★★★</div>
+                        </div>
+                    </div>
+                    <p class="review-text">"O CT é bem diferenciado, e oferece aulas em diversas modalidades. Professores extremamente capacitados e gentis. Prazer em ensinar foi algo que me surpreendeu."</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">LS</div>
+                        <div>
+                            <p style="font-weight: bold; font-size: 1rem;">Letícia Santos</p>
+                            <div class="review-stars">★★★★★</div>
+                        </div>
+                    </div>
+                    <p class="review-text">"O centro de treinamento é maravilhoso em todos os aspectos. Sinto uma evolução constante, tanto na técnica quanto no condicionamento físico. Melhor escolha!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section id="contato" class="section-padding cta-final">
+        <div class="container">
+            <h2 style="font-size: 3rem; font-weight: 900; text-transform: uppercase; font-style: italic; color: white;">FAÇA PARTE DO CT, <br>ENTRE NO RINGUE E EVOLUA</h2>
+            <p style="font-weight: bold; font-size: 1.25rem; margin: 2rem 0 3rem; color: white;">Agende sua aula experimental gratuita agora pelo WhatsApp!</p>
+            <a href="https://api.whatsapp.com/send/?phone=5511988140106" class="btn-large">AGENDAR AULA AGORA</a>
+            
+            <!-- Texto aumentado (1.75rem) e mais claro (opacidade 1 e peso 900) -->
+            <div style="margin-top: 4rem; display: flex; justify-content: center; opacity: 1; font-size: 1.75rem; font-weight: 900; text-transform: uppercase; font-style: italic;">
+                <span>Formando Campeões a 13 anos</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOCALIZAÇÃO -->
+    <section class="section-padding bg-zinc-900" id="localizacao">
+        <div class="container" style="text-align: center;">
+            <h2 style="font-size: 2.5rem; font-weight: 900; text-transform: uppercase; font-style: italic; margin-bottom: 1rem;">ONDE ESTAMOS</h2>
+            <p style="color: #d1d5db; font-weight: bold; font-size: 1.25rem; margin-bottom: 3rem;">Rua Luís Góis, 877 — Mirandópolis — São Paulo</p>
+            
+            <div style="width: 100%; max-width: 1000px; margin: 0 auto; border-radius: 1.5rem; overflow: hidden; border: 2px solid var(--orange-primary); box-shadow: 0 0 40px rgba(255, 0, 0, 0.15);">
+                <img src="https://ctviscardiandrade.com.br/wp-content/uploads/2026/03/mapa-ct-viscardi-andrade.webp" alt="Mapa CT Viscardi" style="width: 100%; height: auto; display: block; filter: brightness(0.8) contrast(1.2);">
+            </div>
+            
+            <a href="https://maps.app.goo.gl/DUuipa8RYfoq613f9" target="_blank" style="display: inline-block; margin-top: 2rem; color: var(--orange-primary); font-weight: bold; text-decoration: none; font-size: 1rem; border-bottom: 1px solid var(--orange-primary);">ABRIR NO GOOGLE MAPS →</a>
+        </div>
+    </section>
+
+    <!-- NOVA SEÇÃO DE HORÁRIOS -->
+    <section class="section-padding" id="horarios">
+        <div class="container">
+            <h2 style="text-align: center; font-size: 3rem; font-weight: 900; text-transform: uppercase; font-style: italic; margin-bottom: 3rem;">NOSSOS HORÁRIOS</h2>
+            
+            <div style="overflow-x: auto;">
+                <table class="schedule-table">
+                    <thead>
+                        <tr class="piso-header">
+                            <th colspan="6">PISO 1</th>
+                        </tr>
+                        <tr class="days-header">
+                            <th style="width: 16.6%;">Horários</th>
+                            <th style="width: 16.6%;">Segunda</th>
+                            <th style="width: 16.6%;">Terça</th>
+                            <th style="width: 16.6%;">Quarta</th>
+                            <th style="width: 16.6%;">Quinta</th>
+                            <th style="width: 16.6%;">Sexta</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="time-col">07:00 — 08:00</td>
+                            <td>—</td>
+                            <td class="highlight-boxe">Boxe (Novo)</td>
+                            <td>—</td>
+                            <td class="highlight-boxe">Boxe (Novo)</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td class="time-col">17:30 — 18:30</td>
+                            <td>—</td>
+                            <td class="highlight-boxe">Boxe</td>
+                            <td>—</td>
+                            <td class="highlight-boxe">Boxe</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td class="time-col">18:30 — 19:30</td>
+                            <td class="highlight-boxe">Boxe</td>
+                            <td>—</td>
+                            <td class="highlight-boxe">Boxe</td>
+                            <td>—</td>
+                            <td class="highlight-boxe">Boxe</td>
+                        </tr>
+                        <tr>
+                            <td class="time-col">19:30 — 20:30</td>
+                            <td>—</td>
+                            <td class="highlight-boxe">Boxe</td>
+                            <td>—</td>
+                            <td class="highlight-boxe">Boxe</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td class="time-col">20:30 — 21:30</td>
+                            <td class="highlight-boxe">Boxe</td>
+                            <td>—</td>
+                            <td class="highlight-boxe">Boxe</td>
+                            <td>—</td>
+                            <td>—</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <img src="https://ctviscardiandrade.com.br/wp-content/uploads/2026/03/Logo_Academia-Vetor.png" alt="CT Viscardi Logo" style="height: 2rem; opacity: 0.5; margin-bottom: 2rem;">
+            <p>&copy; 2024 CT Viscardi Andrade - Todos os direitos reservados.</p>
+            <p>Rua Luís Góis, 877 — Mirandópolis — São Paulo</p>
+        </div>
+    </footer>
+
+    <!-- MODAL PERSONAL FIGHT -->
+    <div id="personalModal" class="modal-overlay">
+        <div class="modal-content card-blur">
+            <button class="modal-close" id="closePersonalModal">&times;</button>
+            
+            <!-- Três imagens lado a lado movidas para antes do título conforme solicitado -->
+            <div style="display: flex; gap: 0.75rem; margin-bottom: 1.5rem;">
+                <img src="https://ctviscardiandrade.com.br/wp-content/uploads/2026/03/personal-training02.webp" style="width: 32%; aspect-ratio: 1/1; object-fit: cover; border-radius: 0.75rem; border: 1px solid var(--orange-primary);" alt="Personal Training 2">
+                <img src="https://ctviscardiandrade.com.br/wp-content/uploads/2026/03/personal-training01.webp" style="width: 32%; aspect-ratio: 1/1; object-fit: cover; border-radius: 0.75rem; border: 1px solid var(--orange-primary);" alt="Personal Training 1">
+                <img src="https://ctviscardiandrade.com.br/wp-content/uploads/2026/03/personal-training03.webp" style="width: 32%; aspect-ratio: 1/1; object-fit: cover; border-radius: 0.75rem; border: 1px solid var(--orange-primary);" alt="Personal Training 3">
+            </div>
+
+            <h2 class="modal-title">TREINO 1 A 1 COM CAMPEÕES — NO SEU HORÁRIO</h2>
+            <p class="modal-text">Quer evoluir mais rápido, corrigir técnica com precisão e ter um treino 100% feito pra você? O PERSONAL FIGHT é o caminho mais direto.</p>
+            <p class="modal-text">No CT Viscardi Andrade, você treina individualmente com professores campeões — com atenção total em cada detalhe: base, guarda, deslocamento, defesa, combinações, ritmo e estratégia.</p>
+            <span class="modal-section-title">Como funciona:</span>
+            <ul class="modal-list">
+                <li><span>✔</span> Você escolhe seu professor (de acordo com seu objetivo)</li>
+                <li><span>✔</span> Você escolhe o horário (agenda flexível)</li>
+                <li><span>✔</span> Você pode treinar no CT ou na sua casa (consultar disponibilidade por região)</li>
+            </ul>
+            <span class="modal-section-title">Perfeito para quem quer:</span>
+            <ul class="modal-list">
+                <li><span>•</span> Aprender do zero with segurança e atenção total</li>
+                <li><span>•</span> Evoluir rápido sem perder técnica</li>
+                <li><span>•</span> Emagrecer e entrar em forma with treino planejado</li>
+                <li><span>•</span> Elevar nível para sparring/competição com acompanhamento de perto</li>
+                <li><span>•</span> Treinar com privacidade, foco e consistência</li>
+            </ul>
+
+            <div style="margin-top: 2rem; text-align: center;">
+                <a href="https://api.whatsapp.com/send/?phone=5511988140106&text&type=phone_number&app_absent=0" id="ctaPersonalModal" class="btn-nav" style="display: inline-block; padding: 1rem 2rem;">AGENDAR AGORA</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL SMALL GROUP -->
+    <div id="groupModal" class="modal-overlay">
+        <div class="modal-content card-blur">
+            <button class="modal-close" id="closeGroupModal">&times;</button>
+            <h2 class="modal-title">SMALL GROUP (ATÉ 4 PESSOAS)</h2>
+            <p class="modal-text" style="color: var(--orange-primary); font-weight: 900; margin-bottom: 1rem;">PERSONAL EM TURMA — MAIS ATENÇÃO, MAIS RESULTADO</p>
+            <p class="modal-text">O SMALL GROUP é a mistura perfeita: energia de treino em equipe with qualidade de personal.</p>
+            <p class="modal-text">Você treina com até 4 pessoas (amigos, casal, família ou time), e o professor acompanha de perto — corrigindo técnica, ajustando intensidade e acelerando sua evolução.</p>
+            <span class="modal-section-title">O que você ganha no Small Group:</span>
+            <ul class="modal-list">
+                <li><span>✔</span> Treino planejado pro nível do grupo</li>
+                <li><span>✔</span> Correções técnicas constantes (sem “passar batido”)</li>
+                <li><span>✔</span> Intensidade bem controlada e progressão clara</li>
+                <li><span>✔</span> Motivação maior e constância — sem perder qualidade</li>
+            </ul>
+            <div style="margin-top: 2rem; text-align: center;">
+                <a href="https://api.whatsapp.com/send/?phone=5511988140106" id="ctaGroupModal" class="btn-nav" style="display: inline-block; padding: 1rem 2rem;">AGENDAR AGORA</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL TURMA INICIANTES -->
+    <div id="startModal" class="modal-overlay">
+        <div class="modal-content card-blur">
+            <button class="modal-close" id="closeStartModal">&times;</button>
+            <h2 class="modal-title">TURMA DE INICIANTES</h2>
+            <p class="modal-text" style="color: var(--orange-primary); font-weight: 900; margin-bottom: 1rem;">COMECE DO JEITO CERTO (MESMO DO ZERO)</p>
+            <p class="modal-text">Você não precisa estar preparado para começar. Você começa para se preparar.</p>
+            <span class="modal-section-title">Nos primeiros ciclos, o foco é:</span>
+            <ul class="modal-list">
+                <li><span>•</span> Fundamento</li>
+                <li><span>•</span> Coordenação e timing</li>
+                <li><span>•</span> Resistência progressiva</li>
+                <li><span>•</span> Confiança técnica</li>
+                <li><span>•</span> Evolução passo a passo</li>
+            </ul>
+            <span class="modal-section-title">Diferenciais do método:</span>
+            <ul class="modal-list">
+                <li><span>✅</span> Sem pular etapas</li>
+                <li><span>✅</span> Sem pancadaria</li>
+                <li><span>✅</span> Sem improviso</li>
+            </ul>
+            <div style="margin-top: 2rem; text-align: center;">
+                <a href="https://api.whatsapp.com/send/?phone=5511988140106" id="ctaStartModal" class="btn-nav" style="display: inline-block; padding: 1rem 2rem;">AGENDAR AGORA</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Função Global para o Mini Carrossel local dos cards
+        window.moveLocalMiniSlide = function(btn, direction) {
+            const container = btn.parentElement;
+            const slides = container.querySelectorAll('.mini-card-slide');
+            let currentIndex = Array.from(slides).findIndex(s => s.classList.contains('active'));
+            
+            slides[currentIndex].classList.remove('active');
+            currentIndex = (currentIndex + direction + slides.length) % slides.length;
+            slides[currentIndex].classList.add('active');
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Carrossel Viscardi Andrade Seção Autoridade
+            const slides = document.querySelectorAll('.carousel-slide');
+            let currentSlide = 0;
+            if (slides.length > 0) {
+                setInterval(() => {
+                    slides[currentSlide].classList.remove('active');
+                    currentSlide = (currentSlide + 1) % slides.length;
+                    slides[currentSlide].classList.add('active');
+                }, 3000);
+            }
+
+            // Carrosséis individuais para cada treinador na Seção Time
+            document.querySelectorAll('.coach-card .avatar-circle').forEach(container => {
+                const coachSlides = container.querySelectorAll('.coach-slide');
+                if (coachSlides.length > 1) {
+                    let currentCoachSlide = 0;
+                    setInterval(() => {
+                        coachSlides[currentCoachSlide].classList.remove('active');
+                        currentCoachSlide = (currentCoachSlide + 1) % coachSlides.length;
+                        coachSlides[currentCoachSlide].classList.add('active');
+                    }, 3000);
+                }
+            });
+
+            // Função genérica para Modal
+            const setupModal = (btnId, modalId, closeId, ctaId) => {
+                const openBtn = document.getElementById(btnId);
+                const closeBtn = document.getElementById(closeId);
+                const modal = document.getElementById(modalId);
+                const ctaModal = document.getElementById(ctaId);
+
+                if(!openBtn || !modal) return;
+
+                openBtn.addEventListener('click', () => {
+                    modal.style.display = 'flex';
+                    document.body.style.overflow = 'hidden';
+                });
+
+                const closeModal = () => {
+                    modal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                };
+
+                closeBtn.addEventListener('click', closeModal);
+                if(ctaModal) ctaModal.addEventListener('click', closeModal);
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) closeModal();
+                });
+            };
+
+            // Setup dos Modais
+            setupModal('openPersonalPopup', 'personalModal', 'closePersonalModal', 'ctaPersonalModal');
+            setupModal('openGroupPopup', 'groupModal', 'closeGroupModal', 'ctaGroupModal');
+            setupModal('openStartPopup', 'startModal', 'closeStartModal', 'ctaStartModal');
+        });
+    </script>
+
+</body>
+</html>
