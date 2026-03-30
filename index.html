@@ -1,9 +1,72 @@
+
+
+<!DOCTYPE html> <html lang="pt-br"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>CT Viscardi Andrade - Aprenda a Nobre Arte</title> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap"
+
+pasted
+
+Pega esse código aqui da minha landing page, e coloque as tags do GTM:
+
+Código Head:
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KHDFNQDQ');</script>
+<!-- End Google Tag Manager -->
+Código Body:
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KHDFNQDQ"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+Código página:
+
+Mostrar menos
+14:42
+
+Check frontend design skill
+Check frontend design skill
+A tarefa aqui é simples — só inserir as tags do GTM no lugar certo no HTML existente. Vou fazer isso agora.
+
+
+Criou um arquivo, leu um arquivo
+Criou um arquivo, leu um arquivo
+
+Landing page with GTM tags inserted
+ct-viscardi-andrade-gtm.html
+
+Presented file
+Concluído
+Feito! As tags do GTM foram inseridas nos lugares corretos:
+
+Código Head → logo após a tag <meta name="viewport">, antes do <title> (posição recomendada pelo Google: o mais alto possível no <head>)
+Código Body (noscript) → imediatamente após a abertura da tag <body>, antes de qualquer outro conteúdo
+Ct viscardi andrade gtm
+Código · HTML 
+
+Você está sem mensagens gratuitas até 19:00
+Fazer Upgrade
+
+
+
+Claude é uma IA e pode cometer erros. Por favor, verifique as respostas.
+Ct viscardi andrade gtm · HTML
+Copiar
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CT Viscardi Andrade - Aprenda a Nobre Arte</title>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-KHDFNQDQ');</script>
+    <!-- End Google Tag Manager -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
         /* CSS RESET E BASE */
@@ -16,7 +79,7 @@
             line-height: 1.5;
             overflow-x: hidden;
         }
-
+ 
         /* VARIÁVEIS DE CORES */
         :root {
             --orange-primary: #ff0000; /* Cor principal em Vermelho */
@@ -26,14 +89,14 @@
             --white-10: rgba(255, 255, 255, 0.1);
             --card-bg: rgba(255, 255, 255, 0.05);
         }
-
+ 
         .container {
             width: 100%;
             max-width: 1200px;
             margin: 0 auto;
             padding: 0 1.5rem;
         }
-
+ 
         /* HEADER / NAVBAR */
         nav {
             position: fixed;
@@ -45,20 +108,20 @@
             border-bottom: 1px solid var(--white-10);
             padding: 1rem 0;
         }
-
+ 
         .nav-inner {
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
-
+ 
         .logo-fix {
             width: 100%;
             max-width: 350px;
             height: auto;
             display: block;
         }
-
+ 
         .btn-nav {
             display: none;
             background-color: var(--orange-primary);
@@ -69,10 +132,10 @@
             text-decoration: none;
             transition: transform 0.2s;
         }
-
+ 
         @media (min-width: 768px) { .btn-nav { display: block; } }
         .btn-nav:hover { transform: scale(1.05); }
-
+ 
         /* HERO SECTION */
         .hero {
             min-height: 100vh;
@@ -84,7 +147,7 @@
             background-size: cover;
             background-position: center top; /* Mantido para mostrar do centro ao topo na Desktop */
         }
-
+ 
         /* Ajustes específicos para o Mobile conforme solicitado */
         @media (max-width: 768px) {
             .nav-inner {
@@ -95,17 +158,17 @@
                 padding-top: 7.5rem; /* Aumentado de 6rem para 7.5rem para o texto descer um pouco */
             }
         }
-
+ 
         .hero-inner {
             display: flex;
             flex-direction: column; gap: 3rem;
         }
-
+ 
         @media (min-width: 768px) {
             .hero-inner { flex-direction: row; text-align: left; }
             .hero-text { width: 60%; }
         }
-
+ 
         .badge {
             display: inline-block;
             background-color: #2b140d;
@@ -119,7 +182,7 @@
             margin-bottom: 1.5rem;
             border: 1px solid rgba(255, 0, 0, 0.1);
         }
-
+ 
         h1 {
             font-size: 2.5rem;
             font-weight: 900;
@@ -128,10 +191,10 @@
             font-style: italic;
             margin-bottom: 1.5rem;
         }
-
+ 
         @media (min-width: 768px) { h1 { font-size: 4.5rem; } }
         .text-orange { color: var(--orange-primary); }
-
+ 
         .hero-desc {
             font-size: 1.125rem;
             color: #ffffff; /* Ajustado para branco puro para melhor contraste */
@@ -139,14 +202,14 @@
             margin-bottom: 2rem;
             text-shadow: 1px 1px 3px rgba(0,0,0,0.8); /* Adicionado sombra para legibilidade */
         }
-
+ 
         /* BANNER INTERMEDIÁRIO */
         .full-width-banner {
             width: 100%;
             display: block;
             height: auto;
         }
-
+ 
         /* PROMO CARD - MANTIDO CINZA ESCURO COM BORDAS VERMELHAS */
         .promo-card {
             background-color: #1a1a1a;
@@ -161,10 +224,10 @@
             transform: rotate(-1deg);
             transition: transform 0.3s;
         }
-
+ 
         .promo-card:hover { transform: rotate(0deg); }
         .promo-card h3 { font-size: 1.5rem; font-weight: 900; color: white; margin-top: 0.25rem; }
-
+ 
         .btn-promo {
             display: flex;
             justify-content: space-between;
@@ -178,15 +241,15 @@
             margin-top: 1rem;
             transition: transform 0.2s;
         }
-
+ 
         /* AUTHORITY SECTION & CAROUSEL */
         .section-padding { padding: 6rem 0; }
         .grid-2 { display: grid; grid-template-columns: 1fr; gap: 4rem; align-items: center; }
         @media (min-width: 768px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
-
+ 
         .authority-box { position: relative; border-radius: 1rem; }
         .authority-glow { position: absolute; inset: -0.25rem; background: var(--orange-primary); border-radius: 1.1rem; filter: blur(8px); opacity: 0.25; }
-
+ 
         .carousel-container {
             position: relative;
             width: 100%;
@@ -195,7 +258,7 @@
             border-radius: 1rem;
             background-color: var(--zinc-900);
         }
-
+ 
         .carousel-slide {
             position: absolute;
             inset: 0;
@@ -206,10 +269,10 @@
             object-fit: cover;
             filter: grayscale(100%);
         }
-
+ 
         .carousel-slide.active { opacity: 1; position: relative; }
         .carousel-container:hover .carousel-slide { filter: grayscale(0); }
-
+ 
         .card-blur {
             background: var(--card-bg);
             backdrop-filter: blur(10px);
@@ -217,7 +280,7 @@
             padding: 1.5rem;
             border-radius: 0.75rem;
         }
-
+ 
         .authority-overlay {
             position: absolute;
             bottom: 1.5rem;
@@ -225,19 +288,19 @@
             right: 1.5rem;
             z-index: 10;
         }
-
+ 
         .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
         .stat-item h3 { color: var(--orange-primary); font-size: 2rem; font-weight: 900; font-style: italic; }
         .stat-item p { font-size: 0.75rem; color: #6b7280; text-transform: uppercase; font-weight: bold; }
-
+ 
         .check-list { list-style: none; margin-top: 2rem; }
         .check-list li { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; color: #d1d5db; font-weight: 500; }
-
+ 
         /* COACHES */
         .bg-zinc-900 { background-color: var(--zinc-900); }
         .grid-3 { display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: flex-start; }
         @media (min-width: 768px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
-
+ 
         .coach-card {
             text-align: center;
             border-bottom: 4px solid var(--orange-primary);
@@ -245,7 +308,7 @@
             height: 100%;
         }
         .coach-card:hover { background: rgba(255, 0, 0, 0.05); }
-
+ 
         .avatar-circle {
             width: 12rem; /* Aumentado de 8rem para 12rem */
             height: 12rem; /* Aumentado de 8rem para 12rem */
@@ -257,7 +320,7 @@
             position: relative; /* Necessário para slides absolutos */
         }
         .avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
-
+ 
         /* Estilos específicos para o carrossel dos técnicos */
         .coach-slide {
             position: absolute;
@@ -269,7 +332,7 @@
             object-fit: cover;
         }
         .coach-slide.active { opacity: 1; }
-
+ 
         /* SEÇÃO DE IMAGENS LADO A LADO - QUADRADO E ARREDONDADO (FORMATO CONFORME PEDIDO) */
         .main-carousel-section {
             width: 100%;
@@ -297,7 +360,7 @@
             border-radius: 2.5rem; /* Bordas bem arredondadas como na imagem */
             display: block;
         }
-
+ 
         /* TABELA DE HORÁRIOS */
         .schedule-table {
             width: 100%;
@@ -340,7 +403,7 @@
             color: white;
             font-weight: 700;
         }
-
+ 
         /* ESTILOS PARA SEÇÃO APRENDER (RESPONSIVIDADE) */
         .learning-grid {
             display: grid;
@@ -352,12 +415,12 @@
                 grid-template-columns: repeat(5, 1fr); /* 5 colunas no Desktop */
             }
         }
-
+ 
         /* MODALIDADES */
         .service-card { background-color: var(--zinc-800); border-radius: 1rem; overflow: hidden; transition: transform 0.3s; display: flex; flex-direction: column; }
         .service-card:hover { transform: translateY(-5px); }
         .service-featured { border: 2px solid var(--orange-primary); }
-
+ 
         .service-banner {
             height: 12rem;
             display: flex;
@@ -368,7 +431,7 @@
             font-style: italic;
             text-transform: uppercase;
         }
-
+ 
         /* Estilos do Novo Carrossel Mini dentro do Card Ajustados */
         .mini-card-carousel {
             position: relative;
@@ -410,7 +473,7 @@
         .mini-nav-btn:hover { background: var(--orange-primary); }
         .mini-nav-prev { left: 0.5rem; }
         .mini-nav-next { right: 0.5rem; }
-
+ 
         .btn-modal-trigger {
             display: inline-block;
             background-color: var(--orange-primary);
@@ -430,7 +493,7 @@
             margin-top: auto;
         }
         .btn-modal-trigger:hover { opacity: 0.9; transform: scale(1.02); }
-
+ 
         /* ESTRUTURA PROFISSIONAL ITEMS */
         .structure-grid {
             display: grid;
@@ -438,36 +501,36 @@
             gap: 1rem;
             margin-top: 2rem;
         }
-
+ 
         .structure-item {
             background-color: #111;
             padding: 1.5rem;
             border-radius: 0.75rem;
             border: 1px solid #222;
         }
-
+ 
         .structure-item h4 {
             color: var(--orange-primary);
             font-weight: bold;
             font-size: 1.25rem;
             margin-bottom: 0.25rem;
         }
-
+ 
         .structure-item p {
             color: #6b7280;
             font-size: 0.875rem;
         }
-
+ 
         /* GALLERY - ADJUSTED FOR HORIZONTAL RECTANGLES */
         .gallery { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
         .gallery img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 1rem; display: block; }
-
+ 
         /* AVALIAÇÕES GOOGLE */
         .reviews-grid {
             display: grid;
             grid-template-columns: 1fr; gap: 1.5rem; margin-top: 3rem; }
         @media (min-width: 768px) { .reviews-grid { grid-template-columns: repeat(3, 1fr); } }
-
+ 
         .review-card {
             background: rgba(255, 255, 255, 0.03);
             border: 1px solid rgba(255, 255, 255, 0.08);
@@ -477,12 +540,12 @@
             transition: border-color 0.3s;
         }
         .review-card:hover { border-color: var(--orange-primary); }
-
+ 
         .review-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
         .review-avatar { width: 3rem; height: 3rem; border-radius: 50%; background: #333; display: flex; align-items: center; justify-content: center; font-weight: bold; color: var(--orange-primary); }
         .review-stars { color: #fbbf24; font-size: 0.875rem; margin-bottom: 0.5rem; }
         .review-text { color: #d1d5db; font-size: 0.938rem; font-style: italic; line-height: 1.6; }
-
+ 
         /* FINAL CTA */
         .cta-final { background-color: var(--orange-primary); text-align: center; }
         .btn-large {
@@ -500,9 +563,9 @@
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.2);
         }
         .btn-large:hover { transform: scale(1.1); }
-
+ 
         footer { padding: 3rem 0; border-top: 1px solid var(--white-10); text-align: center; color: #6b7280; }
-
+ 
         /* MODAL / POPUP STYLES */
         .modal-overlay {
             position: fixed;
@@ -518,7 +581,7 @@
             z-index: 1000;
             padding: 1.5rem;
         }
-
+ 
         .modal-content {
             background: #111;
             border: 2px solid var(--orange-primary);
@@ -531,7 +594,7 @@
             padding: 2.5rem;
             box-shadow: 0 0 50px rgba(255, 0, 0, 0.2);
         }
-
+ 
         .modal-close {
             position: absolute;
             top: 1rem;
@@ -544,7 +607,7 @@
             transition: color 0.3s;
         }
         .modal-close:hover { color: white; }
-
+ 
         .modal-title {
             font-size: 1.5rem;
             font-weight: 900;
@@ -554,13 +617,13 @@
             font-style: italic;
             line-height: 1.2;
         }
-
+ 
         .modal-text {
             color: #9ca3af;
             margin-bottom: 1.5rem;
             font-size: 1rem;
         }
-
+ 
         .modal-section-title {
             font-weight: 900;
             color: var(--orange-primary);
@@ -568,16 +631,16 @@
             margin: 1.5rem 0 1rem;
             display: block;
         }
-
+ 
         .modal-list {
             list-style: none;
             margin-bottom: 1.5rem;
         }
-
+ 
         .modal-list li {
             display: flex;
             align-items: flex-start; gap: 0.75rem; margin-bottom: 0.75rem; color: #d1d5db; font-size: 0.938rem; }
-
+ 
         .modal-list li span {
             color: var(--orange-primary);
             flex-shrink: 0;
@@ -585,7 +648,11 @@
     </style>
 </head>
 <body>
-
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KHDFNQDQ"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+ 
     <!-- Header / Navbar -->
     <nav>
          <div class="container nav-inner">
@@ -593,7 +660,7 @@
             <a href="https://api.whatsapp.com/send/?phone=5511988140106&text&type=phone_number&app_absent=0" class="btn-nav">AGENDAR AULA GRÁTIS</a>
         </div>
     </nav>
-
+ 
     <!-- Hero Section -->
     <section class="hero">
         <div class="container">
@@ -618,7 +685,7 @@
                             <span style="color: #ffffff; font-weight: 700; font-size: 1rem; text-shadow: 1px 1px 2px rgba(0,0,0,0.8);">Treino intenso, seguro e progressivo</span>
                         </div>
                     </div>
-
+ 
                     <div class="promo-card">
                         <p style="text-transform: uppercase; font-weight: bold; font-size: 0.875rem; color: white;">Oferta Exclusiva</p>
                         <h3>AULA EXPERIMENTAL GRÁTIS</h3>
@@ -632,10 +699,10 @@
             </div>
         </div>
     </section>
-
+ 
     <!-- Imagem Banner reposicionada (agora após a Hero) -->
     <img src="https://ctviscardiandrade.com.br/wp-content/uploads/2026/03/banner-atletas.webp" class="full-width-banner" alt="Banner Atletas">
-
+ 
     <!-- Estrutura Profissional Completa -->
     <section class="section-padding">
         <div class="container grid-2">
@@ -672,7 +739,7 @@
             </div>
         </div>
     </section>
-
+ 
     <!-- Authority Section -->
     <section class="section-padding">
         <div class="container grid-2">
@@ -701,7 +768,7 @@
                         <p>Gasto Calórico</p>
                     </div>
                 </div>
-
+ 
                 <ul class="check-list">
                     <li><span class="text-orange">✔</span> Condicionamento físico de verdade</li>
                     <li><span class="text-orange">✔</span> Redução de estresse e ansiedade</li>
@@ -711,7 +778,7 @@
             </div>
         </div>
     </section>
-
+ 
     <!-- Time Section -->
     <section class="section-padding bg-zinc-900">
         <div class="container">
@@ -743,7 +810,7 @@
                         <img src="https://ctviscardiandrade.com.br/wp-content/uploads/2026/03/viscardi-andrade02.jpeg" alt="Viscardi Andrade Ação" style="width: 100%; margin-top: 1rem; border-radius: 0.5rem; border: 1px solid var(--orange-primary);">
                     </div>
                 </div>
-
+ 
                 <!-- Card Alex Rocar com Carrossel de Imagens -->
                 <div class="coach-card card-blur">
                     <div class="avatar-circle">
@@ -762,7 +829,7 @@
                         <p style="margin-bottom: 0.25rem;">✔ Tetracampeão Paulista</p>
                         <p style="margin-bottom: 0.25rem;">✔ 6x Campeão dos Jogos Abertos do Interior</p>
                         <p style="margin-bottom: 0.5rem;">✔ 7º lugar nos Jogos Pan-Americanos</p>
-
+ 
                         <p style="color: var(--orange-primary); font-weight: bold; margin-top: 1rem; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em;">ATLETAS TREINADOS PELO ALEX ROCAR</p>
                         <p style="margin-top: 0.25rem;">• ex Campeão do UFC José Aldo</p>
                         <p style="margin-top: 0.25rem;">• ex campeão do UFC Renan Barão</p>
@@ -789,7 +856,7 @@
                         <p style="margin-bottom: 0.25rem;">✔ Campeão da forja dos campeões</p>
                         <p style="margin-bottom: 0.25rem;">✔ 2x campeão do torneio dos campeões</p>
                         <p style="margin-bottom: 0.5rem;">✔ 1x Campeão paulista</p>
-
+ 
                         <p style="color: var(--orange-primary); font-weight: bold; margin-top: 1rem; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em;">Atletas que ja treinou</p>
                         <p style="margin-top: 0.25rem;">• Ex campeão do UFC Anderson Silva</p>
                         <p style="margin-top: 0.25rem;">• Ex lutador do Pride Daniel Gracie</p>
@@ -799,7 +866,7 @@
                         <p style="margin-top: 0.25rem;">• Lutador profissional de boxe Raul Furlani</p>
                     </div>
                 </div>
-
+ 
                 <!-- Card Antônio Henrique Hulk -->
                 <div class="coach-card card-blur">
                     <div class="avatar-circle">
@@ -807,7 +874,7 @@
                         <img src="https://ctviscardiandrade.com.br/wp-content/uploads/2026/03/hulk-02.jpg" class="coach-slide" alt="Hulk 02">
                         <img src="https://ctviscardiandrade.com.br/wp-content/uploads/2026/03/hulk-03.jpg" class="coach-slide" alt="Hulk 03">
                     </div>
-                    <h4 style="font-weight: bold; text-transform: uppercase; font-style: italic;">Antônio Henrique “Hulk”</h4>
+                    <h4 style="font-weight: bold; text-transform: uppercase; font-style: italic;">Antônio Henrique "Hulk"</h4>
                     <p style="color: #9ca3af; font-size: 0.875rem; margin-top: 0.5rem; font-weight: bold;">Treinador de Boxe</p>
                     
                     <div style="color: #d1d5db; font-size: 0.85rem; text-align: left; margin-top: 1rem; padding: 0 0.75rem 1.5rem;">
@@ -817,7 +884,7 @@
                         <p style="margin-bottom: 0.25rem;">• Campeão Desafio das Estrelas — 2023</p>
                         <p style="margin-bottom: 0.25rem;">• Vice-campeão Paulista — 2024</p>
                         <p style="margin-bottom: 0.5rem;">• Vice-campeão dos Jogos Abertos do Interior — 2019</p>
-
+ 
                         <p style="color: var(--orange-primary); font-weight: bold; margin-top: 1rem; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em;">Resultados como Treinador</p>
                         <p style="margin-top: 0.25rem;">• Bruno Barioni — Campeão do CBA</p>
                         <p style="margin-top: 0.25rem;">• Pedro Bispo — Tricampeão Pro Boxing</p>
@@ -825,7 +892,7 @@
                         <p style="margin-top: 0.25rem;">• Jhonata — Campeão Pro Boxing</p>
                     </div>
                 </div>
-
+ 
                 <!-- Card Marcos Thierry -->
                 <div class="coach-card card-blur">
                     <div class="avatar-circle">
@@ -848,7 +915,7 @@
             </div>
         </div>
     </section>
-
+ 
     <!-- O QUE VOCÊ VAI APRENDER -->
     <section class="section-padding">
         <div class="container">
@@ -883,7 +950,7 @@
             </div>
         </div>
     </section>
-
+ 
     <!-- Modalidades -->
     <section class="section-padding bg-zinc-900">
         <div class="container">
@@ -900,7 +967,7 @@
                         <img src="https://ctviscardiandrade.com.br/wp-content/uploads/2026/03/personal-training03.webp" class="mini-card-slide" alt="Personal Fight 3">
                         <button class="mini-nav-btn mini-nav-next" onclick="moveLocalMiniSlide(this, 1)">❯</button>
                     </div>
-
+ 
                     <div style="padding: 2rem; display: flex; flex-direction: column; flex: 1;">
                         <h4 style="font-weight: 900; text-transform: uppercase; font-size: 1.5rem;">Personal Fight</h4>
                         <p style="color: #9ca3af; font-size: 0.875rem; margin: 1rem 0;">Treino 1 a 1 com atenção total. Evolua em técnica, defesa e ritmo no seu horário.</p>
@@ -926,7 +993,7 @@
             </div>
         </div>
     </section>
-
+ 
     <!-- Benefícios -->
     <section class="section-padding bg-zinc-900">
         <div class="container">
@@ -955,7 +1022,7 @@
              </div>
         </div>
     </section>
-
+ 
     <!-- SEÇÃO DE IMAGENS LADO A LADO - QUADRADO E ARREDONDADO (FORMATO CONFORME PEDIDO) -->
     <section class="main-carousel-section">
         <div class="main-carousel-container">
@@ -964,7 +1031,7 @@
             <img src="https://ctviscardiandrade.com.br/wp-content/uploads/2026/03/Carrossel-01.webp" class="main-carousel-slide" alt="Carrossel 01">
         </div>
     </section>
-
+ 
     <!-- Avaliações Google -->
     <section class="section-padding">
         <div class="container">
@@ -1006,7 +1073,7 @@
                 <div class="review-card">
                     <div class="review-header">
                         <div class="review-avatar">AC</div>
-<div>
+                        <div>
                             <p style="font-weight: bold; font-size: 1rem;">Aparecido Carlos</p>
                             <div class="review-stars">★★★★★</div>
                         </div>
@@ -1026,7 +1093,7 @@
             </div>
         </div>
     </section>
-
+ 
     <!-- Final CTA -->
     <section id="contato" class="section-padding cta-final">
         <div class="container">
@@ -1040,7 +1107,7 @@
             </div>
         </div>
     </section>
-
+ 
     <!-- LOCALIZAÇÃO -->
     <section class="section-padding bg-zinc-900" id="localizacao">
         <div class="container" style="text-align: center;">
@@ -1054,7 +1121,7 @@
             <a href="https://maps.app.goo.gl/DUuipa8RYfoq613f9" target="_blank" style="display: inline-block; margin-top: 2rem; color: var(--orange-primary); font-weight: bold; text-decoration: none; font-size: 1rem; border-bottom: 1px solid var(--orange-primary);">ABRIR NO GOOGLE MAPS →</a>
         </div>
     </section>
-
+ 
     <!-- NOVA SEÇÃO DE HORÁRIOS -->
     <section class="section-padding" id="horarios">
         <div class="container">
@@ -1121,7 +1188,7 @@
             </div>
         </div>
     </section>
-
+ 
     <!-- Footer -->
     <footer>
         <div class="container">
@@ -1130,7 +1197,7 @@
             <p>Rua Luís Góis, 877 — Mirandópolis — São Paulo</p>
         </div>
     </footer>
-
+ 
     <!-- MODAL PERSONAL FIGHT -->
     <div id="personalModal" class="modal-overlay">
         <div class="modal-content card-blur">
@@ -1142,7 +1209,7 @@
                 <img src="https://ctviscardiandrade.com.br/wp-content/uploads/2026/03/personal-training01.webp" style="width: 32%; aspect-ratio: 1/1; object-fit: cover; border-radius: 0.75rem; border: 1px solid var(--orange-primary);" alt="Personal Training 1">
                 <img src="https://ctviscardiandrade.com.br/wp-content/uploads/2026/03/personal-training03.webp" style="width: 32%; aspect-ratio: 1/1; object-fit: cover; border-radius: 0.75rem; border: 1px solid var(--orange-primary);" alt="Personal Training 3">
             </div>
-
+ 
             <h2 class="modal-title">TREINO 1 A 1 COM CAMPEÕES — NO SEU HORÁRIO</h2>
             <p class="modal-text">Quer evoluir mais rápido, corrigir técnica com precisão e ter um treino 100% feito pra você? O PERSONAL FIGHT é o caminho mais direto.</p>
             <p class="modal-text">No CT Viscardi Andrade, você treina individualmente com professores campeões — com atenção total em cada detalhe: base, guarda, deslocamento, defesa, combinações, ritmo e estratégia.</p>
@@ -1160,13 +1227,13 @@
                 <li><span>•</span> Elevar nível para sparring/competição com acompanhamento de perto</li>
                 <li><span>•</span> Treinar com privacidade, foco e consistência</li>
             </ul>
-
+ 
             <div style="margin-top: 2rem; text-align: center;">
                 <a href="https://api.whatsapp.com/send/?phone=5511988140106&text&type=phone_number&app_absent=0" id="ctaPersonalModal" class="btn-nav" style="display: inline-block; padding: 1rem 2rem;">AGENDAR AGORA</a>
             </div>
         </div>
     </div>
-
+ 
     <!-- MODAL SMALL GROUP -->
     <div id="groupModal" class="modal-overlay">
         <div class="modal-content card-blur">
@@ -1178,7 +1245,7 @@
             <span class="modal-section-title">O que você ganha no Small Group:</span>
             <ul class="modal-list">
                 <li><span>✔</span> Treino planejado pro nível do grupo</li>
-                <li><span>✔</span> Correções técnicas constantes (sem “passar batido”)</li>
+                <li><span>✔</span> Correções técnicas constantes (sem "passar batido")</li>
                 <li><span>✔</span> Intensidade bem controlada e progressão clara</li>
                 <li><span>✔</span> Motivação maior e constância — sem perder qualidade</li>
             </ul>
@@ -1187,7 +1254,7 @@
             </div>
         </div>
     </div>
-
+ 
     <!-- MODAL TURMA INICIANTES -->
     <div id="startModal" class="modal-overlay">
         <div class="modal-content card-blur">
@@ -1214,7 +1281,7 @@
             </div>
         </div>
     </div>
-
+ 
     <!-- Scripts -->
     <script>
         // Função Global para o Mini Carrossel local dos cards
@@ -1227,7 +1294,7 @@
             currentIndex = (currentIndex + direction + slides.length) % slides.length;
             slides[currentIndex].classList.add('active');
         };
-
+ 
         document.addEventListener('DOMContentLoaded', function() {
             // Carrossel Viscardi Andrade Seção Autoridade
             const slides = document.querySelectorAll('.carousel-slide');
@@ -1239,7 +1306,7 @@
                     slides[currentSlide].classList.add('active');
                 }, 3000);
             }
-
+ 
             // Carrosséis individuais para cada treinador na Seção Time
             document.querySelectorAll('.coach-card .avatar-circle').forEach(container => {
                 const coachSlides = container.querySelectorAll('.coach-slide');
@@ -1252,39 +1319,40 @@
                     }, 3000);
                 }
             });
-
+ 
             // Função genérica para Modal
             const setupModal = (btnId, modalId, closeId, ctaId) => {
                 const openBtn = document.getElementById(btnId);
                 const closeBtn = document.getElementById(closeId);
                 const modal = document.getElementById(modalId);
                 const ctaModal = document.getElementById(ctaId);
-
+ 
                 if(!openBtn || !modal) return;
-
+ 
                 openBtn.addEventListener('click', () => {
                     modal.style.display = 'flex';
                     document.body.style.overflow = 'hidden';
                 });
-
+ 
                 const closeModal = () => {
                     modal.style.display = 'none';
                     document.body.style.overflow = 'auto';
                 };
-
+ 
                 closeBtn.addEventListener('click', closeModal);
                 if(ctaModal) ctaModal.addEventListener('click', closeModal);
                 modal.addEventListener('click', (e) => {
                     if (e.target === modal) closeModal();
                 });
             };
-
+ 
             // Setup dos Modais
             setupModal('openPersonalPopup', 'personalModal', 'closePersonalModal', 'ctaPersonalModal');
             setupModal('openGroupPopup', 'groupModal', 'closeGroupModal', 'ctaGroupModal');
             setupModal('openStartPopup', 'startModal', 'closeStartModal', 'ctaStartModal');
         });
     </script>
-
+ 
 </body>
 </html>
+ 
